@@ -1,0 +1,21 @@
+name: Check fares
+on:
+  schedule:
+    - cron: "17 15 * * *"   # once a day; add "17 3 * * *" below it for twice a day
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fetch_prices.py
+        env:
+          IGNAV_API_KEY: ${{ secrets.IGNAV_API_KEY }}
+      - run: |
+          git config user.name "fare-bot"
+          git config user.email "fare-bot@users.noreply.github.com"
+          git add data/prices.json
+          git commit -m "Update fares" || exit 0
+          git push
