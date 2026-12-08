@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLC to HNL fares</title>
+<style>
+:root{--bg:#e8f2f3;--card:#fff;--ink:#0f2d36;--mut:#587079;--line:#cfe0e3;--best:#0f4c5c;--on-best:#f1fbfc;--up:#a63d2a;--down:#12794a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b181d;--card:#13262d;--ink:#e6f2f4;--mut:#8fa9b1;--line:#24404a;--best:#1c6b7e;--on-best:#f1fbfc;--up:#f0907c;--down:#5fcf98}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"Avenir Next",system-ui,sans-serif;max-width:520px;margin-inline:auto}
+h1{font-size:1.5rem;margin:0}
+.sub{color:var(--mut);font-size:.9rem;margin:2px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card.best{background:var(--best);color:var(--on-best);border-color:var(--best)}
+.card.best .mut{color:var(--on-best);opacity:.8}
+.mut{color:var(--mut);font-size:.88rem}
+.dates{font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:6px 0}
+.price{font-size:2.1rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.chg{font-size:.88rem;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}
+.card.best .up,.card.best .down{color:var(--on-best)}
+svg{width:120px;height:34px;flex:none}
+polyline{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.7}
+.note{color:var(--mut);font-size:.82rem;margin-top:18px}
+</style></head><body>
+<h1>Salt Lake to Honolulu</h1>
+<p class="sub" id="sub">Loading fares…</p>
+<div id="app"></div>
+<p class="note">Prices are the totals the fare service returns for 5 adults, economy. Check them against a booking link before buying. Fares can change between checks.</p>
+<script>
+const $=s=>document.querySelector(s);
+const money=(n,c)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c||'USD',maximumFractionDigits:0}).format(n);
+const day=s=>new Date(s+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const when=s=>new Date(s).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const stops=n=>n===0?'nonstop':n+(n===1?' stop':' stops');
+const key=r=>r.dep+'|'+r.ret;
+fetch('data/prices.json?'+Date.now()).then(r=>r.json()).then(render)
+  .catch(()=>{$('#sub').textContent='No fare data yet. Run the “Check fares” workflow once.'});
+function spark(v){
+  const p=v.filter(x=>x!=null); if(p.length<2) return '';
+  const lo=Math.min(...p),hi=Math.max(...p),n=v.length-1;
+  const pts=v.map((x,i)=>x==null?null:(i/n*116+2).toFixed(1)+','+(hi===lo?17:(30-(x-lo)/(hi-lo)*26)).toFixed(1)).filter(Boolean).join(' ');
+  return '<svg viewBox="0 0 120 34" aria-hidden="true"><polyline points="'+pts+'"/></svg>';
+}
+function render(d){
+  const runs=d.runs;
+  if(!runs.length){$('#sub').textContent='No fare data yet. Run the “Check fares” workflow once.';return}
+  const last=runs.at(-1),prev=runs.at(-2);
+  $('#sub').textContent='Updated '+new Date(last.t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+runs.length+(runs.length===1?' check':' checks')+' so far';
+  const rows=last.results.map(r=>{
+    const hist=runs.map(x=>{const m=x.results.find(y=>key(y)===key(r));return m&&m.cheapest?m.cheapest.price:null});
+    const before=prev&&prev.results.find(y=>key(y)===key(r));
+    return {r,hist,now:r.cheapest?r.cheapest.price:null,before:before&&before.cheapest?before.cheapest.price:null};
+  }).sort((a,b)=>(a.now??1e12)-(b.now??1e12));
+  $('#app').innerHTML=rows.map((o,i)=>{
+    const c=o.r.cheapest,t=day(o.r.dep)+' to '+day(o.r.ret);
+    if(!c) return '<div class="card"><div class="dates">'+t+'</div><div class="mut">No matching flights found on the last check.</div></div>';
+    const diff=o.before==null?null:c.price-o.before;
+    const chg=diff==null?'':diff===0?'<span class="chg">No change</span>':'<span class="chg '+(diff>0?'up':'down')+'">'+(diff>0?'Up ':'Down ')+money(Math.abs(diff),c.currency)+' since last check</span>';
+    const low=Math.min(...o.hist.filter(x=>x!=null));
+    const dr=o.r.direct?'Nonstop both ways: '+money(o.r.direct.price,o.r.direct.currency):'No nonstop round trip found';
+    return '<div class="card'+(i===0?' best':'')+'"><div class="dates">'+t+'</div>'
+      +'<div class="row"><div><div class="price">'+money(c.price,c.currency)+'</div>'+chg+'</div>'+spark(o.hist)+'</div>'
+      +'<div class="mut">Lowest seen '+money(low,c.currency)+'. '+dr+'.</div>'
+      +'<div class="mut">'+c.carrier+', '+stops(c.out_stops)+' out, '+stops(c.ret_stops)+' back. Leaves '+when(c.out_depart)+', returns '+when(c.ret_depart)+'.</div></div>';
+  }).join('');
+}
+</script></body></html>
