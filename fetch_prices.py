@@ -1,5 +1,6 @@
 """Checks SLC -> HNL round-trip fares for each date combo and appends to data/prices.json."""
 import json, os, sys, urllib.request, urllib.error
+from urllib.parse import urlparse
 from datetime import date, datetime, timezone
 
 ORIGIN, DEST, ADULTS = "SLC", "HNL", 5
@@ -9,15 +10,31 @@ EVENING_HOUR = 19      # Apr 2 departures must leave at or after 7pm local
 CALL_CAP = 950         # stay under the 1,000 free requests
 DATA = "data/prices.json"
 URL = "https://ignav.com/api/fares/round-trip"
+BOOK_URL = "https://ignav.com/api/fares/booking-links"
 
 
 def search(key, dep, ret):
     body = json.dumps({"origin": ORIGIN, "destination": DEST, "departure_date": dep,
                        "return_date": ret, "adults": ADULTS}).encode()
-    req = urllib.request.Request(URL, body, method="POST", headers={
+    return post(URL, key, body)
+
+
+def post(url, key, body):
+    req = urllib.request.Request(url, body, method="POST", headers={
         "X-Api-Key": key, "Content-Type": "application/json", "User-Agent": "fare-watch/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
+
+
+def booking_options(key, ignav_id):
+    resp = post(BOOK_URL, key, json.dumps({"ignav_id": ignav_id}).encode())
+    options = []
+    for opt in resp.get("booking_options", []):
+        links = [{"label": urlparse(l["url"]).netloc.removeprefix("www."), "url": l["url"]}
+                 for l in opt.get("links", []) if l.get("url")]
+        if links:
+            options.append(links)
+    return options
 
 
 def summarize(it):
@@ -27,7 +44,8 @@ def summarize(it):
             "out_stops": len(out["segments"]) - 1, "ret_stops": len(back["segments"]) - 1,
             "out_depart": out["segments"][0]["departure_time_local"],
             "ret_depart": back["segments"][0]["departure_time_local"],
-            "ret_arrive": back["segments"][-1]["arrival_time_local"]}
+            "ret_arrive": back["segments"][-1]["arrival_time_local"],
+            "id": it["ignav_id"]}
 
 
 def main():
@@ -59,6 +77,15 @@ def main():
             results.append({"dep": dep, "ret": ret,
                             "cheapest": trips[0] if trips else None,
                             "direct": direct[0] if direct else None})
+    # Booking links cost one request each, so fetch them for the best fare only.
+    found = [r for r in results if r["cheapest"]]
+    if found and data["calls_used"] < CALL_CAP:
+        best = min(found, key=lambda r: r["cheapest"]["price"])
+        try:
+            best["cheapest"]["book"] = booking_options(key, best["cheapest"]["id"])
+            data["calls_used"] += 1
+        except (urllib.error.URLError, ValueError) as e:
+            print(f"booking links failed: {e}")
     if ok:
         data["runs"].append({"t": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                              "results": results})
