@@ -1,1 +1,79 @@
-{"calls_used": 0, "runs": []}
+{
+ "calls_used": 4,
+ "runs": [
+  {
+   "t": "2026-12-08T21:04+00:00",
+   "results": [
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3326.0,
+      "currency": "USD",
+      "carrier": "Southwest",
+      "out_stops": 1,
+      "ret_stops": 2,
+      "out_depart": "2027-04-02T22:05:00",
+      "ret_depart": "2027-04-09T22:10:00",
+      "ret_arrive": "2027-04-10T15:25:00"
+     },
+     "direct": null
+    },
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3719.0,
+      "currency": "USD",
+      "carrier": "Southwest",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-02T22:05:00",
+      "ret_depart": "2027-04-10T22:10:00",
+      "ret_arrive": "2027-04-11T12:50:00"
+     },
+     "direct": null
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3019.0,
+      "currency": "USD",
+      "carrier": "Southwest",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T11:25:00",
+      "ret_depart": "2027-04-09T22:10:00",
+      "ret_arrive": "2027-04-10T15:50:00"
+     },
+     "direct": {
+      "price": 4531.0,
+      "currency": "USD",
+      "carrier": "Alaska Airlines",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:39:00",
+      "ret_depart": "2027-04-09T12:15:00",
+      "ret_arrive": "2027-04-09T22:32:00"
+     }
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3046.0,
+      "currency": "USD",
+      "carrier": "Southwest",
+      "out_stops": 1,
+      "ret_stops": 2,
+      "out_depart": "2027-04-03T11:25:00",
+      "ret_depart": "2027-04-10T16:00:00",
+      "ret_arrive": "2027-04-11T10:15:00"
+     },
+     "direct": null
+    }
+   ]
+  }
+ ]
+}
