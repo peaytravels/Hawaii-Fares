@@ -1,5 +1,5 @@
 {
- "calls_used": 19,
+ "calls_used": 23,
  "runs": [
   {
    "t": "2026-12-08T21:04+00:00",
@@ -389,6 +389,35 @@
       "ret_arrive": "2027-04-10T22:32:00",
       "id": "2159123706f42c14e5b634618eca13b8"
      }
+    }
+   ]
+  },
+  {
+   "t": "2026-12-11T16:51+00:00",
+   "results": [
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-09",
+     "cheapest": null,
+     "direct": null
+    },
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-10",
+     "cheapest": null,
+     "direct": null
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-09",
+     "cheapest": null,
+     "direct": null
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-10",
+     "cheapest": null,
+     "direct": null
     }
    ]
   }
