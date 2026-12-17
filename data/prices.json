@@ -1,5 +1,5 @@
 {
- "calls_used": 53,
+ "calls_used": 58,
  "runs": [
   {
    "t": "2026-12-08T21:04+00:00",
@@ -894,6 +894,89 @@
       "id": "eac2c49d3f6b5d7319d37818cb0942bc"
      },
      "direct": null
+    }
+   ]
+  },
+  {
+   "t": "2026-12-17T15:55+00:00",
+   "results": [
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-09",
+     "cheapest": null,
+     "direct": null
+    },
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-10",
+     "cheapest": null,
+     "direct": null
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3429.0,
+      "currency": "USD",
+      "carrier": "United",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T08:35:00",
+      "ret_depart": "2027-04-09T07:00:00",
+      "ret_arrive": "2027-04-09T19:26:00",
+      "id": "86c6073cb308f7f50004d5c123055fc0",
+      "book": [
+       [
+        {
+         "label": "united.com",
+         "url": "https://www.united.com/en/us/fsr/choose-flights?f=SLC&t=HNL&d=2027-04-03&tt=1&px=5&sc=7&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=R"
+        }
+       ],
+       [
+        {
+         "label": "united.com",
+         "url": "https://www.united.com/en/us/fsr/choose-flights?f=HNL&t=SLC&d=2027-04-09&tt=1&px=5&sc=7&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=R"
+        }
+       ]
+      ]
+     },
+     "direct": {
+      "price": 4981.0,
+      "currency": "USD",
+      "carrier": "Alaska",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:39:00",
+      "ret_depart": "2027-04-09T12:15:00",
+      "ret_arrive": "2027-04-09T22:32:00",
+      "id": "d42f9f8d8a9f1e64f38ab2e7cbc0ce10"
+     }
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3579.0,
+      "currency": "USD",
+      "carrier": "United",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T08:35:00",
+      "ret_depart": "2027-04-10T07:00:00",
+      "ret_arrive": "2027-04-10T19:26:00",
+      "id": "bd0d0aa3929b4108731149a32cf53737"
+     },
+     "direct": {
+      "price": 5831.0,
+      "currency": "USD",
+      "carrier": "Alaska",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:39:00",
+      "ret_depart": "2027-04-10T12:15:00",
+      "ret_arrive": "2027-04-10T22:32:00",
+      "id": "b8e33efb2aba737561cfccda0d976c7e"
+     }
     }
    ]
   }
