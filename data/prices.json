@@ -1,5 +1,5 @@
 {
- "calls_used": 63,
+ "calls_used": 68,
  "runs": [
   {
    "t": "2026-12-08T21:04+00:00",
@@ -1063,6 +1063,99 @@
       "ret_depart": "2027-04-10T12:15:00",
       "ret_arrive": "2027-04-10T22:32:00",
       "id": "2aecf369e79baf31b9e40194aa6134fd"
+     }
+    }
+   ]
+  },
+  {
+   "t": "2026-12-19T15:47+00:00",
+   "results": [
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-09",
+     "cheapest": null,
+     "direct": null
+    },
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3649.0,
+      "currency": "USD",
+      "carrier": "Southwest",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-02T22:05:00",
+      "ret_depart": "2027-04-10T22:10:00",
+      "ret_arrive": "2027-04-11T12:50:00",
+      "id": "2c2d20f4a0d4fffc8e2d06c143ac7ad2"
+     },
+     "direct": null
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3429.0,
+      "currency": "USD",
+      "carrier": "United",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T08:34:00",
+      "ret_depart": "2027-04-09T07:00:00",
+      "ret_arrive": "2027-04-09T19:43:00",
+      "id": "e6f6dffc9b9fe6b7035d581e4c5b4a4e",
+      "book": [
+       [
+        {
+         "label": "united.com",
+         "url": "https://www.united.com/en/us/fsr/choose-flights?f=SLC&t=HNL&d=2027-04-03&tt=1&px=5&sc=7&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=R"
+        }
+       ],
+       [
+        {
+         "label": "united.com",
+         "url": "https://www.united.com/en/us/fsr/choose-flights?f=HNL&t=SLC&d=2027-04-09&tt=1&px=5&sc=7&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=R"
+        }
+       ]
+      ]
+     },
+     "direct": {
+      "price": 4981.0,
+      "currency": "USD",
+      "carrier": "Alaska",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:39:00",
+      "ret_depart": "2027-04-09T12:15:00",
+      "ret_arrive": "2027-04-09T22:32:00",
+      "id": "8450de87a35eab766daa5ee46d57b32c"
+     }
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 11918.0,
+      "currency": "USD",
+      "carrier": "Delta",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T11:00:00",
+      "ret_depart": "2027-04-10T12:15:00",
+      "ret_arrive": "2027-04-10T22:19:00",
+      "id": "6e0d52d24f292c50bb86b59136e174bb"
+     },
+     "direct": {
+      "price": 11918.0,
+      "currency": "USD",
+      "carrier": "Delta",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T11:00:00",
+      "ret_depart": "2027-04-10T12:15:00",
+      "ret_arrive": "2027-04-10T22:19:00",
+      "id": "6e0d52d24f292c50bb86b59136e174bb"
      }
     }
    ]
