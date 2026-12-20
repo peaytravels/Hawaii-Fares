@@ -1,5 +1,5 @@
 {
- "calls_used": 68,
+ "calls_used": 73,
  "runs": [
   {
    "t": "2026-12-08T21:04+00:00",
@@ -1156,6 +1156,103 @@
       "ret_depart": "2027-04-10T12:15:00",
       "ret_arrive": "2027-04-10T22:19:00",
       "id": "6e0d52d24f292c50bb86b59136e174bb"
+     }
+    }
+   ]
+  },
+  {
+   "t": "2026-12-20T15:52+00:00",
+   "results": [
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3224.0,
+      "currency": "USD",
+      "carrier": "Southwest",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-02T22:05:00",
+      "ret_depart": "2027-04-09T22:10:00",
+      "ret_arrive": "2027-04-10T15:50:00",
+      "id": "6a659101d81ee886992891c83ba3096b",
+      "book": [
+       [
+        {
+         "label": "southwest.com",
+         "url": "https://www.southwest.com/air/booking/price-deeplink.html?fareType=USD&Adult=5&InfantLap=0&Cabin1=Economy&Carrier1=WN&DepartureDate1=2027-04-02&DepartureTime1=22%3A00&ArrivalDate1=2027-04-02&ArrivalTime1=22%3A00&Origin1=SLC&Destination1=LAS&BookingCode1=T&FareBasisCode1=TLAWH2H&FlightNumber1=891&Cabin2=Economy&Carrier2=WN&DepartureDate2=2027-04-03&DepartureTime2=02%3A00&ArrivalDate2=2027-04-03&ArrivalTime2=06%3A00&Origin2=LAS&Destination2=HNL&BookingCode2=T&FareBasisCode2=TLAWH2H&FlightNumber2=2238&Slice1=1%2C2&Cabin3=Economy&Carrier3=WN&DepartureDate3=2027-04-09&DepartureTime3=22%3A00&ArrivalDate3=2027-04-10&ArrivalTime3=06%3A00&Origin3=HNL&Destination3=SAN&BookingCode3=E&FareBasisCode3=ECAVS2H&FlightNumber3=1916&Cabin4=Economy&Carrier4=WN&DepartureDate4=2027-04-10&DepartureTime4=12%3A00&ArrivalDate4=2027-04-10&ArrivalTime4=15%3A00&Origin4=SAN&Destination4=SLC&BookingCode4=E&FareBasisCode4=ECAVS2H&FlightNumber4=3657&Slice2=3%2C4&TripType=roundtrip&DisplayedPrice=644.80&DisplayedPriceCurrency=USD&src=KYK"
+        }
+       ]
+      ]
+     },
+     "direct": null
+    },
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3649.0,
+      "currency": "USD",
+      "carrier": "Southwest",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-02T22:05:00",
+      "ret_depart": "2027-04-10T22:10:00",
+      "ret_arrive": "2027-04-11T12:50:00",
+      "id": "56acd24e941f169f6cfe93ae25a4c211"
+     },
+     "direct": null
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3429.0,
+      "currency": "USD",
+      "carrier": "United",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T08:34:00",
+      "ret_depart": "2027-04-09T07:00:00",
+      "ret_arrive": "2027-04-09T19:43:00",
+      "id": "f83231f722481a03f7c6449af26c6934"
+     },
+     "direct": {
+      "price": 4981.0,
+      "currency": "USD",
+      "carrier": "Alaska",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:39:00",
+      "ret_depart": "2027-04-09T12:15:00",
+      "ret_arrive": "2027-04-09T22:32:00",
+      "id": "917f4dbb0a1263183a63a3913bdf0baf"
+     }
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3579.0,
+      "currency": "USD",
+      "carrier": "United",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T08:34:00",
+      "ret_depart": "2027-04-10T07:00:00",
+      "ret_arrive": "2027-04-10T19:43:00",
+      "id": "f3d01f74ec80052a51677fde64b8aee7"
+     },
+     "direct": {
+      "price": 11918.0,
+      "currency": "USD",
+      "carrier": "Delta",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:00:00",
+      "ret_depart": "2027-04-10T12:15:00",
+      "ret_arrive": "2027-04-10T22:19:00",
+      "id": "994f6cd8b8da87aeded793fa00ea22d4"
      }
     }
    ]
