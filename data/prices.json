@@ -1,5 +1,5 @@
 {
- "calls_used": 108,
+ "calls_used": 113,
  "runs": [
   {
    "t": "2026-12-08T21:04+00:00",
@@ -1906,6 +1906,103 @@
       "ret_depart": "2027-04-10T12:15:00",
       "ret_arrive": "2027-04-10T22:32:00",
       "id": "a69b7aa1be2c484de31b19f04c05c0bf"
+     }
+    }
+   ]
+  },
+  {
+   "t": "2026-12-28T16:02+00:00",
+   "results": [
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3299.0,
+      "currency": "USD",
+      "carrier": "Southwest Airlines",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-02T22:05:00",
+      "ret_depart": "2027-04-09T22:10:00",
+      "ret_arrive": "2027-04-10T15:50:00",
+      "id": "531cee26f85cd30a47dad2e2aa29c245",
+      "book": [
+       [
+        {
+         "label": "southwest.com",
+         "url": "https://www.southwest.com/air/booking/select-depart?originationAirportCode=SLC&destinationAirportCode=HNL&departureDate=2027-04-02&fareType=USD&tripType=roundtrip&passengerType=ADULT&adultPassengersCount=5&adultsCount=5&teensCount=0&olderChildCount=0&youngerChildCount=0&lapInfantPassengersCount=0&returnDate=2027-04-09"
+        }
+       ]
+      ]
+     },
+     "direct": null
+    },
+    {
+     "dep": "2027-04-02",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3719.0,
+      "currency": "USD",
+      "carrier": "Southwest Airlines",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-02T22:05:00",
+      "ret_depart": "2027-04-10T22:10:00",
+      "ret_arrive": "2027-04-11T12:50:00",
+      "id": "dcbc71c7e362795de4c70553aff2c3eb"
+     },
+     "direct": null
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-09",
+     "cheapest": {
+      "price": 3299.0,
+      "currency": "USD",
+      "carrier": "Southwest Airlines",
+      "out_stops": 1,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T11:25:00",
+      "ret_depart": "2027-04-09T22:10:00",
+      "ret_arrive": "2027-04-10T15:50:00",
+      "id": "4dab7d88c3bf2e33d7ff5141c1b708dd"
+     },
+     "direct": {
+      "price": 4981.0,
+      "currency": "USD",
+      "carrier": "Alaska Airlines",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:39:00",
+      "ret_depart": "2027-04-09T12:15:00",
+      "ret_arrive": "2027-04-09T22:32:00",
+      "id": "a17a8720c4ecc42b20fc266ed228be0b"
+     }
+    },
+    {
+     "dep": "2027-04-03",
+     "ret": "2027-04-10",
+     "cheapest": {
+      "price": 3606.0,
+      "currency": "USD",
+      "carrier": "United Airlines",
+      "out_stops": 2,
+      "ret_stops": 1,
+      "out_depart": "2027-04-03T12:14:00",
+      "ret_depart": "2027-04-10T07:00:00",
+      "ret_arrive": "2027-04-10T19:43:00",
+      "id": "7c1bdafb526094382e78cdfacf8f8ad2"
+     },
+     "direct": {
+      "price": 6281.0,
+      "currency": "USD",
+      "carrier": "Alaska Airlines",
+      "out_stops": 0,
+      "ret_stops": 0,
+      "out_depart": "2027-04-03T08:39:00",
+      "ret_depart": "2027-04-10T12:15:00",
+      "ret_arrive": "2027-04-10T22:32:00",
+      "id": "577bf819e9ccd1f7e85f1c943b5cf5ef"
      }
     }
    ]
